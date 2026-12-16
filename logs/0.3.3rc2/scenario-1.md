@@ -1,7 +1,7 @@
 # Friction log: scenario 1, MedOmni 0.3.3rc2
 
 - **Date:** 2026-12-16
-- **Dummy user:** Claude Fable 5.2 (`claude-fable-5-2`)
+- **Simulated user:** Claude Fable 5.2 (`claude-fable-5-2`)
 - **Container:** python:3.11-slim, non-root user
 - **Docs read:** index, get-started, learn/concepts, guides/test-your-agent, guides/connect-your-data, guides/rebuild-a-task-set, guides/add-a-task, learn/bench/scoring, learn/bench/runs, cli/index, release-notes, project/roadmap, guides/contribute, project/development-pipeline, project/commits, project/pull-requests, project/releases, project/product-plan, guides/add-a-dataset, learn/core/built-tasks, learn/studio/tasks, learn/core/plugins, guides/add-an-encoder, guides/use-the-encoders, learn/principles, learn/studio/overview, learn/studio/build. In part: reference/datasets, reference/tasks, learn/core/contracts. The other pages were only searched for words.
 
@@ -75,7 +75,7 @@ Most useful first.
 
 ## What was done about it
 
-Added by the MedOmni team after the test, checked by hand and by the test suite, without another dummy user.
+Added by the MedOmni team after the test, checked by hand and by the test suite, without another simulated user.
 
 - **Fixed in 0.3.3:** rows 10, 12, 16, 21, 22, 26, 27, 30, 33, 34. Row 15: the conditions still print, now with a line saying generated data needs none. Row 25: removed from Test your agent; the set still does not build. Row 23: Home no longer promises every command.
 - **Open:** rows 19 (VitalDB download command), 23 and 24 (VitalDB dummy data), 25 (`smoke-dummy`), 32 (fork and target branch).

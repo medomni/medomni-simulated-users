@@ -1,7 +1,7 @@
 # Friction log: scenario 1, MedOmni 0.3.3rc1
 
 - **Date:** 2026-12-15
-- **Dummy user:** Claude Fable 5.2 (claude-fable-5-2)
+- **Simulated user:** Claude Fable 5.2 (claude-fable-5-2)
 - **Container:** python:3.11-slim, non-root user
 - **Docs read:** index.md, get-started.md, guides/test-your-agent.md, guides/connect-your-data.md, guides/rebuild-a-task-set.md, learn/concepts.md (first half); searched only: cli/index.md, learn/bench/scoring.md, learn/bench/runs.md, reference/datasets.md
 

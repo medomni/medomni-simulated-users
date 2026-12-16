@@ -1,7 +1,7 @@
 # Friction log: scenario <n>, MedOmni <version>
 
 - **Date:**
-- **Dummy user:** <the model>
+- **Simulated user:** <the model>
 - **Container:** <image>
 - **Docs read:** <the pages, in order>
 

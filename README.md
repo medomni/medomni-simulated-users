@@ -1,39 +1,25 @@
-# MedOmni user test
+# MedOmni Simulated Users
 
-Scenarios that test [MedOmni](https://github.com/medomni/MedOmni) as a new user would meet it. A dummy user, an AI agent, works through one scenario with only the public docs and writes down where it gets stuck.
+Can a new user get started with [MedOmni](https://github.com/medomni/MedOmni) from the docs alone? An AI agent plays the new user, and we publish every place it gets stuck.
 
-## Rules
+This tests MedOmni and its docs. It doesn't test agents, models or medical skill.
 
-1. **Clean environment.** A fresh container, with no memory of earlier runs.
-2. **Public docs only.** The dummy user reads [medomni.ai](https://medomni.ai) and nothing else. Each time it has to read MedOmni's source code, that is a finding.
-3. **Dummy data only.** No licensed record is ever given to a dummy user.
-4. **Pinned version.** Each log names the MedOmni version it tested.
+## Results
 
-## Run a scenario
+| Version | Goals reached | Blocked | Wrong | Log |
+|---|---|---|---|---|
+| 0.3.3rc2 | 4 of 4 | 0 | 9 | [Read](logs/0.3.3rc2/scenario-1.md) |
+| 0.3.3rc1, after fixes | 3 of 4, 1 partly | 0 | 3 | [Read](logs/0.3.3rc1/scenario-1.md) |
+| 0.3.3rc1 | 3 of 4 | 0 | 5 | [Read](logs/0.3.3rc1/scenario-1-before-fixes.md) |
 
-```bash
-sh run.sh 0.3.3
-```
+"Wrong" means the docs or the output were incorrect. The fixes are noted with the logs. The final 0.3.3 has not been tested yet.
 
-It starts a clean container and prints the brief to give the agent: the scenario, the rules and the log to fill in. The agent runs every command inside the container. Docker is needed on the host.
+## How it works
 
-To test a version before it is on PyPI, pass a folder holding its wheel:
-
-```bash
-sh run.sh 0.3.3rc1 /path/to/wheels
-```
-
-## Scenarios
-
-| # | Holds | Wants | File |
-|---|---|---|---|
-| 1 | No data | To try MedOmni once, in one sitting | [scenarios/1-try-once.md](scenarios/1-try-once.md) |
-
-Scenarios 2 to 6 of MedOmni's [product plan](https://medomni.ai/project/product-plan/) are not written yet.
-
-## The friction log
-
-One row per step, with one mark. The template is [friction-log.md](friction-log.md); finished logs are in `logs/<version>/`.
+1. The simulated user starts in a clean container, with no memory of earlier tests.
+2. It gets a [scenario](scenarios/): who it is and what it wants.
+3. It reads [medomni.ai](https://medomni.ai) and tries to reach its goals.
+4. It writes a [friction log](friction-log.md), with one mark for each step.
 
 | Mark | Meaning |
 |---|---|
@@ -41,10 +27,42 @@ One row per step, with one mark. The template is [friction-log.md](friction-log.
 | Slow | Worked, but needed guessing or several tries |
 | Blocked | Could not continue without help |
 | Docs gap | The docs did not say what was needed |
-| Wrong | The docs or the command output were incorrect |
+| Wrong | The docs or the output were incorrect |
 
-A scenario passes when its log has no Blocked and no Wrong step.
+A scenario passes when nothing is Blocked or Wrong.
+
+## Rules
+
+- **Read only the docs.** Needing the source code counts as a problem.
+- **Use no patient data.** Only generated data.
+- **Hide nothing.** Every problem goes in the log.
+
+## Scenarios
+
+| # | The user has | The user wants |
+|---|---|---|
+| [1](scenarios/1-try-once.md) | No data | To try MedOmni once, in one sitting |
+
+Five more are planned in the [product plan](https://medomni.ai/project/product-plan/).
+
+## Run it yourself
+
+You need Docker and an AI agent that can run commands.
+
+```bash
+sh run.sh 0.3.3
+```
+
+It starts the container and prints what to give your agent. To test a version that isn't on PyPI yet, add the folder that holds its wheel:
+
+```bash
+sh run.sh 0.3.4rc1 /path/to/wheels
+```
+
+## What it can't tell you
+
+A simulated user is more patient than most people. If you got stuck somewhere it didn't, please [open an issue](https://github.com/medomni/MedOmni/issues).
 
 ## Licence
 
-Apache-2.0, as MedOmni.
+Apache-2.0, the same as MedOmni.

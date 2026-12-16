@@ -1,12 +1,12 @@
 #!/bin/sh
-# Start a clean container for one dummy-user run and print the brief for the agent.
+# Start a clean container for one simulated-user run and print the brief for the agent.
 #   sh run.sh <medomni version> [<folder holding the wheel, for a version not on PyPI>]
 set -eu
 version=${1:?give the MedOmni version to test, such as 0.3.3}
 wheels=${2:-}
 scenario=${SCENARIO:-1}
 here=$(cd "$(dirname "$0")" && pwd)
-name="medomni-user-test-s$scenario-$(date +%s)"
+name="medomni-simulated-user-s$scenario-$(date +%s)"
 set -- docker run -d --name "$name" -e MEDOMNI_TEST_VERSION="$version"
 if [ -n "$wheels" ]; then
   set -- "$@" -v "$(cd "$wheels" && pwd)":/wheels:ro -e PIP_FIND_LINKS=/wheels -e PIP_PRE=1
